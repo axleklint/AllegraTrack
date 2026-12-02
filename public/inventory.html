@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inventory | AllegraTrack</title><link rel="stylesheet" href="po-page.css"><link rel="stylesheet" href="inventory.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><div class="app">    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-name">AllegraTrack</div>
+      </div>
+
+      <div class="nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Dashboard</div>
+        </div>
+        <a class="nav-item" href="po-page.html"><div class="nav-dot"></div><div class="label">Purchase Orders</div></a>
+        <a class="nav-item active" href="inventory.html" aria-current="page"><div class="nav-dot"></div><div class="label">Inventory</div></a>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Services</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Payments</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Income &amp; Expenses</div>
+        </div>
+      </div>
+
+      <div class="user-chip">
+        <div class="avatar">A</div>
+        <div class="text-block">
+          <div class="user-name">Axle</div>
+          <div class="user-role">Staff</div>
+        </div>
+      </div>
+
+    </div>
+
+<main class="main"><header class="po-header"><div><p class="crumbs">Inventory / Overview</p><h1 class="hello">Inventory</h1><p class="search">Monitor available stock and items that need to be reordered.</p></div><a class="btn btn-primary" href="po-page.html">+ Create purchase order</a></header><div class="content"><section class="metrics" aria-label="Inventory summary"><article><p>Total item types</p><strong id="types">—</strong></article><article><p>Units in stock</p><strong id="units">—</strong></article><article><p>Need reorder</p><strong id="low">—</strong></article></section><section class="inventory-card"><div class="inventory-heading"><div><h2>Current inventory</h2><p>Stock levels are updated when orders are received.</p></div><div class="tools"><input id="search" type="search" placeholder="Search items" aria-label="Search items"><button id="refresh" class="btn btn-ghost">Refresh</button></div></div><p id="message" role="status"></p><div class="table-wrap"><table><thead><tr><th>Item name</th><th>Type</th><th>Stock quantity</th><th>Minimum stock</th><th>Status</th></tr></thead><tbody id="items"></tbody></table></div></section></div></main></div><script src="inventory.js"></script></body></html>
