@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Purchase Orders | AllegraTrack</title>
+  <link rel="stylesheet" href="po-page.css">
+  <link rel="stylesheet" href="pending-po.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-name">AllegraTrack</div>
+      </div>
+
+      <div class="nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Dashboard</div>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>
+          <div class="label">Purchase Orders</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Inventory</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Services</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Payments</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Income &amp; Expenses</div>
+        </div>
+      </div>
+
+      <div class="user-chip">
+        <div class="avatar">A</div>
+        <div class="text-block">
+          <div class="user-name">Axle</div>
+          <div class="user-role">Staff</div>
+        </div>
+      </div>
+
+    </div>
+
+    <main class="main">
+      <div class="row row1 po-header">
+        <div class="col header-left"><p class="crumbs">Purchase Orders / Pending</p><h1 class="hello">Pending purchase orders</h1><p class="search">Review orders and mark them as received when the items arrive.</p></div>
+        <div class="col header-right"><a class="btn btn-primary" href="po-page.html">+ Create purchase order</a></div>
+      </div>
+      <div class="content">
+        <section class="pending-card">
+          <div class="pending-heading"><div><h2>Pending orders</h2><p id="count">Loading orders...</p></div><button class="btn btn-ghost" id="refresh">Refresh</button></div>
+          <p id="message" role="status" aria-live="polite"></p>
+          <div class="table-wrap"><table><thead><tr><th>PO number</th><th>Supplier / Item</th><th>Quantity</th><th>Order date</th><th>Expected delivery</th><th>Status</th><th>Action</th></tr></thead><tbody id="orders"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="pending-po.js"></script>
+</body></html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Purchase Order | AllegraTrack</title>
+  <link rel="stylesheet" href="po-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-name">AllegraTrack</div>
+      </div>
+
+      <div class="nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Dashboard</div>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>
+          <div class="label">Purchase Orders</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Inventory</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Services</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Payments</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>
+          <div class="label">Income &amp; Expenses</div>
+        </div>
+      </div>
+
+      <div class="user-chip">
+        <div class="avatar">A</div>
+        <div class="text-block">
+          <div class="user-name">Axle</div>
+          <div class="user-role">Staff</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <div class="row row1 po-header">
+        <div class="col header-left">
+          <p class="crumbs">Purchase Orders / New</p>
+          <p class="hello">Create purchase order</p>
+          <p class="search">Record what you ordered from the supplier so nothing is forgotten.</p>
+        </div>
+        <div class="col header-right">
+          <div class="po-badge" id="next-po">Next: PO-0004</div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="row row2">
+
+          <!-- FORM -->
+          <form class="form-card" id="po-form" action="#" method="post">
+
+            <div class="section-title">Order details</div>
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label for="supplier">Supplier <span class="req">*</span></label>
+                <select id="supplier" name="supplier" required>
+                  <option value="">Choose a supplier</option>
+                  <option>Cool Air Trading</option>
+                  <option>Polar Appliance Supply</option>
+                  <option>Metro HVAC Distributors</option>
+                </select>
+                <div class="error">Choose a supplier.</div>
+              </div>
+
+              <div class="field">
+                <label for="date">Order date <span class="req">*</span></label>
+                <input type="date" id="date" name="date" required>
+                <div class="error">Enter the order date.</div>
+              </div>
+
+              <div class="field">
+                <label for="expected">Expected delivery <span class="opt">(optional)</span></label>
+                <input type="date" id="expected" name="expected">
+              </div>
+
+            </div>
+
+            <div class="section-title">Item</div>
+
+            <div class="form-grid">
+
+              <div class="field span2">
+                <label for="item">Item <span class="req">*</span></label>
+                <select id="item" name="item" required>
+                  <option value="">Choose an air conditioner</option>
+                  <option>Window type 1.0 HP</option>
+                  <option>Window type 1.5 HP</option>
+                  <option>Split type 1.0 HP</option>
+                  <option>Split type 1.5 HP</option>
+                  <option>Split type 2.0 HP</option>
+                </select>
+                <div class="error">Choose an item.</div>
+              </div>
+
+              <div class="field">
+                <label for="qty">Quantity <span class="req">*</span></label>
+                <input type="number" id="qty" name="qty" min="1" step="1" placeholder="0" required>
+                <div class="error">Enter a quantity of 1 or more.</div>
+              </div>
+
+              <div class="field">
+                <label for="cost">Cost per unit <span class="opt">(optional)</span></label>
+                <input type="number" id="cost" name="cost" min="0" step="0.01" placeholder="₱0.00">
+              </div>
+
+              <div class="field full">
+                <label for="notes">Notes <span class="opt">(optional)</span></label>
+                <textarea id="notes" name="notes" placeholder="Example: Deliver to the main shop."></textarea>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost">Clear form</button>
+              <button type="submit" class="btn btn-primary">Save purchase order</button>
+            </div>
+
+          </form>
+
+          <!-- SUMMARY -->
+          <div class="summary-card">
+            <div class="summary-top">Order summary</div>
+            <div class="summary-no" id="sum-no">PO-0004</div>
+            <div class="status ordered">Ordered</div>
+
+            <div class="summary-row">
+              <div class="summary-label">Supplier</div>
+              <div class="summary-value" id="sum-supplier">—</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Item</div>
+              <div class="summary-value" id="sum-item">—</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Quantity</div>
+              <div class="summary-value" id="sum-qty">—</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Order date</div>
+              <div class="summary-value" id="sum-date">—</div>
+            </div>
+            <div class="summary-row total">
+              <div class="summary-label">Estimated total</div>
+              <div class="summary-value" id="sum-total">—</div>
+            </div>
+
+            <div class="summary-note">New orders start as “Ordered”. Mark them “Received” on the Pending POs page to add stock.</div>
+          </div>
+
+        </div>
+
+        <!-- RECENT POs -->
+        <div class="row row3">
+
+          <div class="row4-header" id="recent-header">
+            <div class="section-title">Recent purchase orders</div>
+            <div class="link">View pending POs</div>
+          </div>
+
+          <div class="list-item">
+            <div class="po-no">PO-0003</div>
+            <div class="text-block">
+              <div class="title">Polar Appliance Supply</div>
+              <div class="subtitle">Split type 1.5 HP · 6 units · Oct 24, 2026</div>
+            </div>
+            <div class="status ordered">Ordered</div>
+          </div>
+
+          <div class="list-item">
+            <div class="po-no">PO-0002</div>
+            <div class="text-block">
+              <div class="title">Cool Air Trading</div>
+              <div class="subtitle">Window type 1.0 HP · 4 units · Oct 18, 2026</div>
+            </div>
+            <div class="status received">Received</div>
+          </div>
+
+          <div class="list-item">
+            <div class="po-no">PO-0001</div>
+            <div class="text-block">
+              <div class="title">Metro HVAC Distributors</div>
+              <div class="subtitle">Split type 2.0 HP · 2 units · Oct 10, 2026</div>
+            </div>
+            <div class="status received">Received</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <div class="toast" id="toast">
+    <div class="toast-check">✓</div>
+    <div class="text-block">
+      <div class="title">Purchase order saved</div>
+      <div class="subtitle" id="toast-text"></div>
+    </div>
+  </div>
+
+  <script src="po-page.js"></script>
+</body>
+</html>
